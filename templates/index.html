@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">Nearby Jobs</h1>
+    
+    {% if current_user.is_authenticated %}
+        <a href="/post_job" class="btn btn-primary mb-4">Post a Job</a>
+    {% endif %}
+    
+    <div class="row">
+        {% for job in jobs %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job[2] }}</h5>
+                        <p class="card-text">{{ job[3] }}</p>
+                        <p class="card-text"><strong>Budget:</strong> ${{ "{:.2f}".format(job[4]) }}</p>
+                        <p class="card-text"><strong>Location:</strong> {{ job[5] }}</p>
+                        <a href="/job/{{ job[0] }}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

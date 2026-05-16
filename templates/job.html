@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">{{ job[2] }}</h1>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="card-text">{{ job[3] }}</p>
+            <p class="card-text"><strong>Budget:</strong> ${{ "{:.2f}".format(job[4]) }}</p>
+            <p class="card-text"><strong>Location:</strong> {{ job[5] }}</p>
+            <p class="card-text"><strong>Status:</strong> {{ job[6] }}</p>
+        </div>
+    </div>
+    
+    {% if current_user.is_authenticated and current_user.role == 'handyman' and job[6] == 'open' %}
+        <div class="card">
+            <div class="card-header">
+                <h5>Apply for this Job</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/apply/{{ job[0] }}">
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+    
+    <a href="/" class="btn btn-secondary mt-3">Back to Jobs</a>
+{% endblock %}
